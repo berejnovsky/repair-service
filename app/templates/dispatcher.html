@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Панель диспетчера</h2>
+
+<form method="post" action="/logout">
+  <button type="submit">Выйти</button>
+</form>
+
+<form method="get" action="/dispatcher">
+  <select name="status">
+    <option value="">все</option>
+    <option value="new">new</option>
+    <option value="assigned">assigned</option>
+    <option value="in_progress">in_progress</option>
+    <option value="done">done</option>
+    <option value="canceled">canceled</option>
+  </select>
+  <button type="submit">Фильтр</button>
+</form>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>id</th><th>client</th><th>phone</th><th>address</th><th>problem</th><th>status</th><th>assignedTo</th><th>actions</th>
+  </tr>
+  {% for r in requests %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.client_name }}</td>
+    <td>{{ r.phone }}</td>
+    <td>{{ r.address }}</td>
+    <td>{{ r.problem_text }}</td>
+    <td>{{ r.status }}</td>
+    <td>{{ r.master_name or "" }}</td>
+    <td>
+      <form method="post" action="/dispatcher/{{ r.id }}/assign">
+        <select name="master_id">
+          {% for m in masters %}
+            <option value="{{ m.id }}">{{ m.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Назначить</button>
+      </form>
+      <form method="post" action="/dispatcher/{{ r.id }}/cancel" style="margin-top:6px;">
+        <button type="submit">Отменить</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>

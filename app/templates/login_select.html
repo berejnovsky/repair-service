@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Вход</h2>
+
+<form method="post" action="/login">
+  <select name="user_id">
+    {% for u in users %}
+      <option value="{{ u.id }}">{{ u.name }} ({{ u.role.value }})</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Войти</button>
+</form>
+
+</body>
+</html>
